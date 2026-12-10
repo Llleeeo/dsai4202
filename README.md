@@ -6,6 +6,8 @@
 
 2026 年秋季学期《电子支付与加密货币》课程资料库。复习笔记从 Notion 导出为 Markdown，保留了分步计算、课件勘误和原有配图。仓库也收录了课件、作业、练习和 ConferenceChain 课程项目。
 
+> **复习心得｜期末考试是重中之重。** Final 占总成绩的 45%，覆盖的知识点多，复习量很大，建议尽早开始。平时的作业、小测和项目形式比较杂，但单项难度相对低。
+
 ### 资料导航
 
 | 资料 | 内容 |
@@ -27,6 +29,8 @@
 ## English
 
 Fall 2026 course archive and revision notes. The Notion notes are available as Markdown with repository-local figures.
+
+> **Study takeaway · Make the final exam your top priority.** It accounts for 45% of the course grade, covers a wide range of topics, and takes substantial time to prepare for. Start reviewing early. The other assessments vary in format, from assignments and quizzes to the project, but each is relatively straightforward.
 
 ### Contents
 
