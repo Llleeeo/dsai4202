@@ -1,6 +1,6 @@
 # DSAI 4202 · E-Payment and Cryptocurrency
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [English](#english) · [PolyU Year 4 Sem 1 · 大四上学期](https://github.com/Llleeeo/the-hong-kong-polytechnic-university-course-studying/tree/main/year-4-sem-1)
 
 ## 中文
 
