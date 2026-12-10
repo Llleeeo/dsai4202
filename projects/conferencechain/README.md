@@ -1,5 +1,28 @@
 # ConferenceChain Studio
 
+[English](#english) · [中文](#中文)
+
+## English
+
+ConferenceChain Studio is a DSAI 4202 project for recording and verifying conference attendance. Attendees sign registrations and check-ins in the browser. Local ledger nodes confirm records, and organizers can look up attendance and verify Merkle receipts. The difficulty lab compares fixed and adaptive proof-of-work targets.
+
+### Run locally
+
+Requires Python 3.10 or later. From this directory, install the dependencies and start Studio.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m conference studio
+```
+
+Open <http://127.0.0.1:8765>. The terminal prints a local organizer token for the organizer controls.
+
+- [Project report](submission/report.pdf) · [Earlier report](submission/earlier-report.pdf)
+- [Presentation PDF](submission/presentation.pdf) · [PowerPoint](submission/presentation.pptx)
+- [Demo video](submission/demo.mp4) · [Experiment data and verification](submission/evidence/)
+
+## 中文
+
 DSAI 4202 两人组项目：参会者在浏览器保管私钥并签名，节点验证和确认记录，主办方查询出席记录。Studio 还支持 **Merkle 收据核验、节点离线追块、攻击拒绝、固定难度与自适应难度的真实挖矿对照实验**。
 
 团队开发入口：[CONTRIBUTING.md](CONTRIBUTING.md)，包含启动、分支、提交和代码位置说明。
