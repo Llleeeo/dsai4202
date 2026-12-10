@@ -1,0 +1,62 @@
+[
+  {
+    "file": "lab-1c2f6f077e76.json",
+    "exit_code": 0,
+    "result": {
+      "valid": true,
+      "verified_blocks": {
+        "fixed": 60,
+        "adaptive": 60
+      },
+      "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+    }
+  },
+  {
+    "file": "lab-43ea61d2ff6a.json",
+    "exit_code": 0,
+    "result": {
+      "valid": true,
+      "verified_blocks": {
+        "fixed": 60,
+        "adaptive": 60
+      },
+      "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+    }
+  },
+  {
+    "file": "lab-4d8d2157098a.json",
+    "exit_code": 0,
+    "result": {
+      "valid": true,
+      "verified_blocks": {
+        "fixed": 60,
+        "adaptive": 60
+      },
+      "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+    }
+  },
+  {
+    "file": "lab-ccf4fd6e096e.json",
+    "exit_code": 0,
+    "result": {
+      "valid": true,
+      "verified_blocks": {
+        "fixed": 60,
+        "adaptive": 60
+      },
+      "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+    }
+  },
+  {
+    "file": "lab-efc7e4b0a460.json",
+    "exit_code": 0,
+    "result": {
+      "valid": true,
+      "verified_blocks": {
+        "fixed": 60,
+        "adaptive": 60
+      },
+      "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+    }
+  }
+]

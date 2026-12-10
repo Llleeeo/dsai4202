@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a2540">
+  <title>ConferenceChain — Verifiable Attendance Ledger</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ConferenceChain home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ConferenceChain</strong>
+          <small>LOCALNET V2 · DSAI 4202</small>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Application workspaces">
+        <div class="nav-group-label">CONFERENCE</div>
+        <button type="button" data-tab="attendee" class="nav-item active" aria-current="page">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M16 12h4"/>
+          </svg>
+          <span>Attendee wallet</span>
+        </button>
+        <button type="button" data-tab="organizer" class="nav-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 14l2 2 4-4"/>
+          </svg>
+          <span>Organizer desk</span>
+        </button>
+
+        <div class="nav-group-label">BLOCKCHAIN</div>
+        <button type="button" data-tab="explorer" class="nav-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>Network observatory</span>
+          <span id="pending-tab-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" data-tab="lab" class="nav-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span>Difficulty lab</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-card">
+          <div class="sidebar-status-label">ACTIVE SIGNER</div>
+          <div id="sidebar-wallet-pill" class="sidebar-wallet-pill">Wallet locked</div>
+        </div>
+        <div class="network-stamp">
+          <div class="stamp-head">
+            <span><span class="live-dot"></span> LOCALNET</span>
+            <button type="button" class="mini-action" id="copy-network-id" data-copy-target="#network-id">Copy</button>
+          </div>
+          <code id="network-id">—</code>
+          <span class="stamp-note">Browser-held keys · Local 3-node ledger</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="breadcrumb">ConferenceChain</span>
+          <span class="breadcrumb-sep">/</span>
+          <h1 id="page-title">Attendee wallet</h1>
+        </div>
+        <div class="top-actions">
+          <span id="connection" class="connection">Connecting…</span>
+          <button id="unlock-button" class="button subtle">Organizer access</button>
+        </div>
+      </header>
+
+      <main class="canvas">
+        <section class="metrics" aria-label="Network summary">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>Confirmed blocks</span>
+              <span class="kpi-icon kpi-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </span>
+            </div>
+            <strong id="metric-blocks">—</strong>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>Registered attendees</span>
+              <span class="kpi-icon kpi-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <strong id="metric-attendees">—</strong>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span>Confirmed check-ins</span>
+              <span class="kpi-icon kpi-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <strong id="metric-checkins">—</strong>
+          </div>
+          <div id="metric-pending-card" class="kpi-card metric-interactive" role="button" tabindex="0" title="Inspect pending records in Network observatory">
+            <div class="kpi-top">
+              <span>Pending records</span>
+              <span class="kpi-icon kpi-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <strong id="metric-pending">—</strong>
+          </div>
+        </section>
+
+        <section id="tab-attendee" class="workspace">
+          <div class="step-strip" aria-label="Attendee workflow progress">
+            <div class="step-item" id="step-wallet"><span class="step-num">1</span><div><strong>Unlock wallet</strong><small>Keys stay in browser</small></div></div>
+            <div class="step-item" id="step-register"><span class="step-num">2</span><div><strong>Register &amp; confirm</strong><small>Confirmed on-chain</small></div></div>
+            <div class="step-item" id="step-checkin"><span class="step-num">3</span><div><strong>Sign check-in</strong><small>Verifiable receipt</small></div></div>
+          </div>
+
+          <div class="two-column">
+            <article class="panel wallet-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="eyebrow">DIGITAL IDENTITY</div>
+                  <h2>Event pass &amp; wallet</h2>
+                </div>
+                <span class="pill pill-indigo">RSA-PSS / SHA-256</span>
+              </div>
+              <p class="muted">Generate and encrypt your private key locally inside this browser. Only your public key and signed payloads leave your device.</p>
+
+              <div id="wallet-empty">
+                <form id="wallet-create">
+                  <label>Full name<input id="wallet-name" required maxlength="100" placeholder="e.g. Alice Chan" autocomplete="name"></label>
+                  <label>Email / unique identifier<input id="wallet-email" required maxlength="150" placeholder="alice@example.edu" autocomplete="email"></label>
+                  <label>Wallet passphrase<input id="wallet-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+                  <button type="submit" class="button primary full">Create wallet &amp; download backup <span>↗</span></button>
+                </form>
+                <div class="divider"><span>OR UNLOCK EXISTING BACKUP</span></div>
+                <form id="wallet-import">
+                  <label>Encrypted <code>.ccwallet</code> file<input id="wallet-file" type="file" accept=".ccwallet,.json" required></label>
+                  <label>Wallet passphrase<input id="import-password" type="password" required autocomplete="current-password"></label>
+                  <button class="button secondary full" type="submit">Unlock my wallet</button>
+                </form>
+              </div>
+
+              <div id="wallet-loaded" hidden>
+                <div class="pass-card">
+                  <div class="pass-top">
+                    <div class="pass-brand">
+                      <span class="avatar" id="wallet-avatar">A</span>
+                      <div>
+                        <span class="pass-kicker">CONFERENCE PASS</span>
+                        <h3 id="identity-name"></h3>
+                      </div>
+                    </div>
+                    <div id="pass-identicon" class="pass-identicon" aria-hidden="true"></div>
+                  </div>
+                  <p id="identity-email" class="pass-email"></p>
+                  <div class="pass-id-box">
+                    <code id="identity-id"></code>
+                    <button type="button" class="mini-action mini-dark" data-copy-target="#identity-id">Copy</button>
+                  </div>
+                  <div class="pass-footer">
+                    <span id="identity-status" class="tag"></span>
+                    <span class="pass-alg">PBKDF2 · AES-256-GCM</span>
+                  </div>
+                </div>
+
+                <button id="register-button" class="button primary full">Sign &amp; submit registration</button>
+                <div id="attendee-next-hint" class="inline-hint" hidden>
+                  <span id="attendee-hint-text"></span>
+                  <button type="button" class="text-button" data-jump-tab="explorer">Open Network observatory →</button>
+                </div>
+                <div class="button-row">
+                  <button id="wallet-download" class="button secondary">Download backup</button>
+                  <button id="wallet-lock" class="button subtle">Lock wallet</button>
+                </div>
+                <p class="fine-print">Your decrypted key stays exclusively in this tab's memory. Lock or close the tab when finished.</p>
+              </div>
+            </article>
+
+            <div>
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="eyebrow">CONFERENCE SCHEDULE</div>
+                    <h2>Sessions &amp; check-in</h2>
+                  </div>
+                  <span id="session-count" class="pill">—</span>
+                </div>
+                <p class="muted">Your registration must be confirmed in a prior block before signing session check-ins.</p>
+                <div id="session-list" class="session-list"></div>
+              </article>
+
+              <article class="panel compact">
+                <div class="panel-heading">
+                  <h2>My attendance trail</h2>
+                  <span class="pill">CONFIRMED + PENDING</span>
+                </div>
+                <div id="my-attendance" class="empty-state">Unlock a wallet to view your signed check-ins and receipts.</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-organizer" class="workspace" hidden>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">VERIFIED QUERIES &amp; ROSTER</div>
+              <h2>Organizer desk</h2>
+              <p class="muted">Query confirmed on-chain attendance records, inspect inclusion receipts, and manage conference sessions.</p>
+            </div>
+            <button id="export-button" class="button secondary">Export project evidence ↗</button>
+          </div>
+
+          <div class="two-column equal">
+            <article class="panel">
+              <h3>Sessions attended by a participant</h3>
+              <label>Participant<select id="query-attendee"><option value="">Choose a registered attendee</option></select></label>
+              <div id="query-attendee-result" class="query-result empty-state">Choose a participant above.</div>
+            </article>
+            <article class="panel">
+              <h3>Participants in a session</h3>
+              <label>Session<select id="query-session"><option value="">Choose a session</option></select></label>
+              <div id="query-session-result" class="query-result empty-state">Choose a session above.</div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">ON-CHAIN DIRECTORY</div>
+                <h2>Registered attendees</h2>
+              </div>
+              <span id="directory-count" class="pill">0 REGISTERED</span>
+            </div>
+            <div id="attendee-directory" class="empty-state">No registered attendees confirmed yet.</div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">ORGANIZER-SIGNED PROGRAMME</div>
+                <h2>Create a session</h2>
+              </div>
+              <span class="pill pill-amber">ORGANIZER ACCESS REQUIRED</span>
+            </div>
+            <form id="session-create" class="session-form">
+              <label>Session ID<input id="new-session-id" required placeholder="S4" maxlength="40"></label>
+              <label>Title<input id="new-session-title" required placeholder="The future of digital money" maxlength="150"></label>
+              <label>Room<input id="new-session-room" required placeholder="Lecture Theatre C" maxlength="100"></label>
+              <label>Check-in opens<input id="new-session-open" type="datetime-local" required></label>
+              <label>Check-in closes<input id="new-session-close" type="datetime-local" required></label>
+              <button class="button primary" type="submit">Sign &amp; publish to pending pool</button>
+            </form>
+            <p class="fine-print">Session definitions are signed by the network's pinned organizer key and confirmed on-chain. Attendance records capture signed claims within open time windows.</p>
+          </article>
+        </section>
+
+        <section id="tab-explorer" class="workspace" hidden>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">NODES · MEMPOOL · BLOCK EXPLORER</div>
+              <h2>Network observatory</h2>
+              <p class="muted">Simulate node disconnects and catch-up verification, mine pending transactions, and inspect block commitments.</p>
+            </div>
+            <span class="pill">LOCAL TRANSPORT SIMULATION</span>
+          </div>
+
+          <div id="node-grid" class="node-grid"></div>
+
+          <div class="operator-bar">
+            <div class="operator-meta">
+              <strong>Confirm pending records into the next block</strong>
+              <span id="next-difficulty">—</span>
+              <div class="window-meter" aria-hidden="true"><div id="difficulty-progress-fill" class="window-meter-fill"></div></div>
+            </div>
+            <div class="button-row">
+              <select id="mining-node" aria-label="Mining node">
+                <option value="0">Node 0</option>
+                <option value="1">Node 1</option>
+                <option value="2">Node 2</option>
+              </select>
+              <button id="mine-button" class="button primary">Mine &amp; broadcast →</button>
+            </div>
+          </div>
+
+          <article class="panel compact">
+            <div class="panel-heading">
+              <div>
+                <h3>Pending transaction pool (mempool)</h3>
+                <p class="muted">Cryptographically verified transactions queued for the next mined block.</p>
+              </div>
+              <span id="pending-pool-count" class="pill pill-amber">0 PENDING</span>
+            </div>
+            <div id="pending-pool" class="empty-state">Pending pool is empty. Submit a registration, session, or check-in to inspect it here.</div>
+          </article>
+
+          <div class="two-column equal">
+            <article class="panel">
+              <div class="panel-heading">
+                <h3>Block explorer</h3>
+                <span class="pill">EXPAND FOR HEADER + TXS</span>
+              </div>
+              <div id="block-list" class="block-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <h3>Network journal</h3>
+                <span class="pill">LIVE TELEMETRY</span>
+              </div>
+              <div id="event-list" class="event-list"></div>
+            </article>
+          </div>
+
+          <article class="panel attack-panel">
+            <div>
+              <div class="eyebrow">SECURITY AUDIT</div>
+              <h2>Adversarial attack probes</h2>
+              <p class="muted">Execute five isolated probes against disposable ledger copies: tampered signatures, cross-network replay, block tampering, weaker difficulty targets, and forged Merkle proofs.</p>
+            </div>
+            <button id="attack-button" class="button secondary">Run attack probes ↗</button>
+            <div id="attack-results" class="attack-results"></div>
+          </article>
+
+          <article class="panel compact">
+            <div class="panel-heading">
+              <div>
+                <h3>Offline receipt inspector</h3>
+                <p class="muted">Verify any exported receipt JSON independently in your browser: RSA-PSS signature, Merkle path, block header hash, and PoW.</p>
+              </div>
+              <label class="file-button button secondary">Open receipt JSON<input id="receipt-file" type="file" accept=".json" hidden></label>
+            </div>
+          </article>
+
+          <p class="scope-note">Three independently validated ledger states share one local Python process. Offline delivery, catch-up validation, and greatest-work chain selection are simulated for demonstration.</p>
+        </section>
+
+        <section id="tab-lab" class="workspace" hidden>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">FIXED VS ADAPTIVE · REAL PROOF OF WORK</div>
+              <h2>Dynamic difficulty lab</h2>
+              <p class="muted">Benchmark fixed vs adaptive difficulty targets under a controlled 3-phase hash-rate schedule using real SHA-256 PoW.</p>
+            </div>
+            <div class="lab-controls">
+              <label class="inline-select">DAA algorithm
+                <select id="lab-mode" aria-label="Difficulty adjustment algorithm">
+                  <option value="epoch">Bitcoin Epoch (5-block window)</option>
+                  <option value="sliding">Sliding-Window Work-Rate (10-block CW-N)</option>
+                </select>
+              </label>
+              <div class="button-row">
+                <button id="lab-stop" class="button subtle" disabled>Stop</button>
+                <button id="lab-start" class="button primary">Run real PoW experiment →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="experiment-method">
+            <div><strong>120</strong><span>real mined blocks</span></div>
+            <div><strong id="lab-window-label">5 blocks</strong><span>adjustment window</span></div>
+            <div><strong>60 ms</strong><span>target block interval</span></div>
+            <p id="lab-mode-summary">Phase 1: Steady cap → Phase 2: 4× lower cap → Phase 3: Restored cap.<br>Each mode mines 60 blocks with wall-clock timestamps and real nonce search.</p>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Block interval · rolling mean of 5 blocks</h3>
+                <p id="lab-status" class="muted">Ready. Results vary because Proof of Work is random.</p>
+              </div>
+              <span id="lab-progress" class="pill pill-indigo">0 / 120</span>
+            </div>
+            <div class="lab-progress-bar" aria-hidden="true"><div id="lab-progress-fill" class="lab-progress-fill"></div></div>
+            <div class="chart-legend">
+              <span class="legend-fixed">Fixed target</span>
+              <span class="legend-adaptive">Adaptive target</span>
+              <span class="legend-target">Target 60 ms</span>
+            </div>
+            <div id="interval-chart" class="chart empty-state">Run an experiment to collect real measurements.</div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Effective difficulty · bits</h3>
+              <span class="pill">INTEGER TARGETS · FRACTIONAL BIT DISPLAY</span>
+            </div>
+            <div id="difficulty-chart" class="chart empty-state">A smaller target requires more expected hashes per block.</div>
+          </article>
+
+          <article class="panel">
+            <h3>Measured results by phase</h3>
+            <div id="lab-summary" class="table-wrap empty-state">The summary appears after both modes finish.</div>
+            <details class="formula-details">
+              <summary>Compare the two dynamic difficulty algorithms</summary>
+              <div class="formula-grid">
+                <div>
+                  <strong>Bitcoin Epoch (discrete window)</strong>
+                  <p>Every N = 5 blocks, compares total elapsed time against N × 60 ms and scales target by <code>clamp(actual / expected, 1/4, 4)</code>. Textbook-exact, with step lag across batch boundaries.</p>
+                </div>
+                <div>
+                  <strong>Sliding-Window Work-Rate (CW-10)</strong>
+                  <p>Recomputes target after every block from cumulative work divided by capped solve times over the trailing 10 blocks, bounded per block to <code>[2/3, 3/2]</code>. Reduces oscillation and recovers faster from hash-rate drops.</p>
+                </div>
+              </div>
+            </details>
+            <p class="fine-print">The hash-rate cap throttles attempts inside the miner; timestamps are never fabricated. Runs are sequential and stochastic.</p>
+          </article>
+        </section>
+
+        <footer>
+          <span>CONFERENCECHAIN / DSAI 4202</span>
+          <span>Local cryptographic ledger · Public proofs, private keys</span>
+          <span id="footer-network">Studio v2</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden title="Click to dismiss"></div>
+
+  <dialog id="unlock-dialog">
+    <div class="dialog-heading">
+      <div>
+        <div class="eyebrow">LOCAL OPERATOR</div>
+        <h2>Organizer access</h2>
+      </div>
+      <button class="icon-button" data-close="unlock-dialog" aria-label="Close">×</button>
+    </div>
+    <p class="muted">Paste the organizer token printed in the terminal where <code>python3 -m conference studio</code> is running.</p>
+    <form id="unlock-form">
+      <label>Organizer token<input id="organizer-token" type="password" required autocomplete="off"></label>
+      <button class="button primary full" type="submit">Unlock controls</button>
+    </form>
+  </dialog>
+
+  <dialog id="receipt-dialog" class="receipt-dialog">
+    <div class="dialog-heading">
+      <div>
+        <div class="eyebrow">CRYPTOGRAPHIC ATTENDANCE RECEIPT</div>
+        <h2>Inclusion &amp; signature proof</h2>
+      </div>
+      <button class="icon-button" data-close="receipt-dialog" aria-label="Close">×</button>
+    </div>
+    <div id="receipt-banner" class="receipt-banner" hidden></div>
+    <div id="receipt-details"></div>
+    <div id="receipt-checks" class="receipt-checks"></div>
+    <p id="receipt-anchor" class="fine-print"></p>
+    <div class="button-row">
+      <button id="receipt-verify" class="button primary">Verify locally</button>
+      <button id="receipt-download" class="button secondary">Download receipt JSON</button>
+    </div>
+  </dialog>
+</body>
+</html>

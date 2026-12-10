@@ -1,0 +1,36 @@
+{
+  "receipt_version": 2,
+  "network_id": "conference-fed174d3d5994cf3bc7fc58f999f9d66",
+  "record": {
+    "payload": {
+      "type": "attendance",
+      "network_id": "conference-fed174d3d5994cf3bc7fc58f999f9d66",
+      "attendee_id": "843046d7233981d2b040ec071b67d5b7eb5c193a44aeaf8f7ad75e4de88e4103",
+      "session_id": "S1",
+      "timestamp_ms": 1794311218735
+    },
+    "signature": "GOBkEn0lZVSqnauswwuz5EI3Zp6gJ5BeGto+94OjGqdo1TWXPRK8Yn8B38nVXzLPGRWf65CYuLzYY9sSwZY8I42yYb3CEaYcpBv1nQ3XOzM8fOQMFl67jO+maYi44chh2bDB6lUKAHy2OKGyUmLL/T1lGrPQtefkbThEP4MECIZJ3eus/RXbN7enDf0NG2sVVKJOg9cNRkKZhbsMf6o3ClcuMnfCvtU6q7mGXrnVHKaH3I4pz2hLM3rzO1J9fmKUBrSJUyVTNGc9aLL92kt5L71xpD9BQUjSG2Gk1PoSz35BmQfT1c/3zVdSpZeRybicAYxOkNTtyxzxxhYTm2/xxA==",
+    "tx_id": "3c2b7ef9d78c6a053a1cad48e477b2e8924f764dd81696781d1a3f39c7c647ef"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArue+aYOWo/VyB+QpiFf+\n8f8gBSCmjat26b5bPu7/tNY5EAArG/fO2tmwZPSxO/rFR2BEvl2MyoMpQjj90c3o\nDv5di4ywjyhm/ND1pZzsrei71JKr0/XYYoPvWsHO06HXJGJUr8L6xIZsqZBuPji0\nLnTSHAE+Y8a92PCNzuFg46BOvXoD3+x8q2OHgYhi4fVKq9Drev4TN37w7d7i0NSh\nRgbIBXp9klA40Op+Utuecfp4bBtUqAKpJDd3ElfOQV1Pg5+Y/INhLhvAJq0DwqKD\nY/CI5G/W82sQ4HFknvV8VA7YOY0LrPzeGZyOaeTQkt3CsZOsZkztSEtY016VJI+J\n6QIDAQAB\n-----END PUBLIC KEY-----\n",
+  "tx_id": "3c2b7ef9d78c6a053a1cad48e477b2e8924f764dd81696781d1a3f39c7c647ef",
+  "block_height": 3,
+  "block_hash": "0037272d6dc91bb3a3bccb055615689d16d091706bc15f7b0145b89f17ffdd08",
+  "tx_root": "3c2b7ef9d78c6a053a1cad48e477b2e8924f764dd81696781d1a3f39c7c647ef",
+  "root": "3c2b7ef9d78c6a053a1cad48e477b2e8924f764dd81696781d1a3f39c7c647ef",
+  "header": {
+    "height": 3,
+    "prev": "000873e8c090be759e67356776a63d8dd75a897dab87d364293671a3087ed5c2",
+    "timestamp_ms": 1794311218889,
+    "target": "003fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "nonce": 54,
+    "miner": "node-0",
+    "tx_root": "3c2b7ef9d78c6a053a1cad48e477b2e8924f764dd81696781d1a3f39c7c647ef"
+  },
+  "proof": {
+    "index": 0,
+    "count": 1,
+    "siblings": []
+  },
+  "trust_note": "An inclusion proof checks a claim against this header. Compare block_hash with a trusted node to establish chain membership."
+}

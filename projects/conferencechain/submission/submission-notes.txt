@@ -1,0 +1,35 @@
+DSAI4202 — ConferenceChain submission
+Authors: [project contributor], [project contributor]
+
+REQUIRED MATERIALS
+Report.pdf: public report (7 pages).
+Presentation.pptx: existing presentation (5 slides).
+Presentation.pdf: matching PDF copy of the slides.
+Source_Code/: complete tracked application source, tests, dependencies and archived evidence.
+Source revision: a4415422bd658b198b694b60dc7957ad8a290569.
+
+RUN (Python 3.10+)
+cd Source_Code
+python -m venv .venv
+Activate .venv (macOS/Linux: source .venv/bin/activate; Windows: .venv\Scripts\activate)
+python -m pip install -r requirements.txt
+python -m conference --help
+See Source_Code/README.md for application startup and demo instructions.
+
+VERIFY
+python -m unittest discover -v
+python -m conference verify-lab --file docs/evidence/lab-sample.json
+python -m conference verify-receipt --file docs/evidence/sample-receipt.json
+Receipt validation alone does not establish a trusted chain anchor.
+
+SUPPLEMENTARY MATERIALS
+Demo.mp4: public silent walkthrough rebuilt from reviewed project screenshots.
+Original_Report_2026-11-24.pdf: reference [6] cited in Report.pdf.
+Replication_Raw_Data/: recovered raw files for the five repeated experiments.
+These raw files were located during packaging, after the supplied report was written.
+The report's statement that these files were unavailable describes that earlier revision.
+
+PACKAGING NOTE
+The supplied report mentions figures.py and check_data.py. Those exact revision scripts
+were not present in the supplied materials or located application repository; they are
+not included. Application source and the raw evidence are included.

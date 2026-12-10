@@ -1,0 +1,8 @@
+Verified 1 December 2026.
+Application: 50 unittest tests passed in 2.452 seconds.
+Presentation-run verifier: exit 0.
+Five replication-run verifiers: all exit 0 (see JSON).
+Sample receipt: all nine checks true; anchored false, no trusted anchor supplied.
+Report: unchanged from supplied PDF; 7-page rendered overview inspected.
+Slides: 5 slides, PPTX byte-identical to archived presentation with matching PDF.
+Browser checks are archived evidence and were not rerun.

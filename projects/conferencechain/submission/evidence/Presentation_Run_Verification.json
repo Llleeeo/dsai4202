@@ -1,0 +1,8 @@
+{
+  "valid": true,
+  "verified_blocks": {
+    "fixed": 60,
+    "adaptive": 60
+  },
+  "scope": "Replayed PoW, header links, target adjustments, matched control parameters, phase labels, rolling means and summary measurements. Does not attest hardware speed, external trust or statistical superiority."
+}

@@ -1,0 +1,17 @@
+{
+  "valid": true,
+  "checks": {
+    "receipt_version": true,
+    "network_domain": true,
+    "transaction_id": true,
+    "digital_signature": true,
+    "merkle_inclusion": true,
+    "header_hash": true,
+    "proof_of_work": true,
+    "height": true,
+    "signer_identity": true
+  },
+  "anchored": false,
+  "anchor_supplied": false,
+  "scope": "Checks cryptographic consistency with this header. Trusted chain membership requires an independently obtained block hash; physical presence and full chain consensus are not established by this receipt."
+}

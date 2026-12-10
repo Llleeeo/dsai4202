@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "browser_errors": [],
+  "signed_http_transactions": 2,
+  "checks": [
+    "browser wallet creation and encrypted download",
+    "WebCrypto/Python Unicode signature interoperability",
+    "registration and check-in confirmation",
+    "both organizer queries",
+    "browser receipt verification",
+    "tampered receipt rejection",
+    "wrong password and wallet reimport",
+    "offline catch-up",
+    "five attack probes",
+    "120-block real PoW experiment",
+    "responsive experiment cancellation",
+    "mobile overflow",
+    "no private wallet fields in HTTP transaction bodies"
+  ]
+}
